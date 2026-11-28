@@ -1,0 +1,125 @@
+================================================================================
+Statements without semicolons
+================================================================================
+
+let isLeapYear = (year) => {
+    let isMultipleOf4 = year mod 4 == 0
+    let isMultipleOf100 = year mod 100 == 0
+    isMultipleOf4 && ! isMultipleOf100
+}
+let x = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)))
+        (block
+          (let_declaration
+            (let_binding
+              (value_pattern)
+              (binary_expression
+                (binary_expression
+                  (value_path
+                    (value_identifier))
+                  (operator)
+                  (number))
+                (operator)
+                (number))))
+          (let_declaration
+            (let_binding
+              (value_pattern)
+              (binary_expression
+                (binary_expression
+                  (value_path
+                    (value_identifier))
+                  (operator)
+                  (number))
+                (operator)
+                (number))))
+          (binary_expression
+            (value_path
+              (value_identifier))
+            (operator)
+            (unary_expression
+              (value_path
+                (value_identifier))))))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number))))
+
+================================================================================
+Statements that continue on the next line
+================================================================================
+
+let wordCount = input =>
+  input
+  |> Js.String.toLowerCase
+  // a comment between lines
+  |> Js.String.trim
+  ->Js.String.split(" ", _);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (value_pattern)
+        (binary_expression
+          (binary_expression
+            (value_path
+              (value_identifier))
+            (operator)
+            (value_path
+              (module_path
+                (module_path
+                  (module_identifier))
+                (module_identifier))
+              (value_identifier)))
+          (comment)
+          (operator)
+          (pipe_expression
+            (value_path
+              (module_path
+                (module_path
+                  (module_identifier))
+                (module_identifier))
+              (value_identifier))
+            (call_expression
+              (value_path
+                (module_path
+                  (module_path
+                    (module_identifier))
+                  (module_identifier))
+                (value_identifier))
+              (arguments
+                (string)
+                (placeholder)))))))))
+
+================================================================================
+Comments
+================================================================================
+
+// line comment
+/* block
+   comment */
+let a = 1; /* trailing */
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (comment))

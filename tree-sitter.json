@@ -1,0 +1,40 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "reasonml",
+      "camelcase": "ReasonML",
+      "title": "ReasonML",
+      "scope": "source.reason",
+      "file-types": [
+        "re",
+        "rei"
+      ],
+      "injection-regex": "^(reason|reasonml)$",
+      "class-name": "TreeSitterReasonml",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for ReasonML, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-reasonml"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

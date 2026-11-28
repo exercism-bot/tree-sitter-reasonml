@@ -1,0 +1,136 @@
+================================================================================
+Open, modules and functors
+================================================================================
+
+open Belt;
+module CharSet = Set.Make(Char);
+module type Ord = {
+  type t;
+  let succ: t => t;
+};
+module MakeRange = (O: Ord) => {
+  include O;
+  let range = (a, b) => [a, b];
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (open_statement
+    (module_path
+      (module_identifier)))
+  (module_declaration
+    (module_identifier)
+    (module_expression
+      (functor_application
+        (module_expression
+          (module_path
+            (module_path
+              (module_identifier))
+            (module_identifier)))
+        (module_expression
+          (module_path
+            (module_identifier))))))
+  (module_type_declaration
+    (module_identifier)
+    (module_type
+      (signature
+        (type_declaration
+          (type_binding
+            (type_identifier)))
+        (value_specification
+          (value_pattern)
+          (function_type
+            (type_constructor_path
+              (type_identifier))
+            (type_constructor_path
+              (type_identifier)))))))
+  (module_declaration
+    (module_identifier)
+    (module_expression
+      (functor
+        (module_identifier)
+        (module_type
+          (module_path
+            (module_identifier)))
+        (module_expression
+          (structure
+            (include_statement
+              (module_expression
+                (module_path
+                  (module_identifier))))
+            (let_declaration
+              (let_binding
+                (value_pattern)
+                (function
+                  (parameters
+                    (parameter
+                      (value_pattern))
+                    (parameter
+                      (value_pattern)))
+                  (list
+                    (value_path
+                      (value_identifier))
+                    (value_path
+                      (value_identifier))))))))))))
+
+================================================================================
+Local open
+================================================================================
+
+let answers = List.(divMap -> keep(f) |> String.concat(""));
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (local_open
+        (module_path
+          (module_identifier))
+        (binary_expression
+          (pipe_expression
+            (value_path
+              (value_identifier))
+            (call_expression
+              (value_path
+                (value_identifier))
+              (arguments
+                (value_path
+                  (value_identifier)))))
+          (operator)
+          (call_expression
+            (value_path
+              (module_path
+                (module_identifier))
+              (value_identifier))
+            (arguments
+              (string))))))))
+
+================================================================================
+First-class modules
+================================================================================
+
+let m = Map.fromArray(~id=(module Comparable), allergies);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (module_path
+            (module_identifier))
+          (value_identifier))
+        (arguments
+          (labeled_argument
+            (label)
+            (first_class_module
+              (module_expression
+                (module_path
+                  (module_identifier)))))
+          (value_path
+            (value_identifier)))))))

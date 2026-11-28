@@ -1,0 +1,220 @@
+================================================================================
+Numbers
+================================================================================
+
+let a = 42;
+let b = 3.14;
+let c = 1.;
+let d = 0xFF;
+let e = 1e9;
+let f = (-1);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (number)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (parenthesized_expression
+        (unary_expression
+          (number))))))
+
+================================================================================
+Strings and characters
+================================================================================
+
+let s = "One for you, one for me.";
+let e = "a\"b\\n";
+let c = '*';
+let n = '\n';
+let q = {|/\b(\w)/g|};
+let j = {j|$pling$plang$plong|j};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (string)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (string)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (character)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (character)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (string)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (string))))
+
+================================================================================
+Booleans and unit
+================================================================================
+
+let t = true;
+let f = false;
+let u = ();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (boolean)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (boolean)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (unit))))
+
+================================================================================
+Lists, arrays and tuples
+================================================================================
+
+let l = [1, 2, 3];
+let a = [|"eggs", "peanuts",|];
+let e = [||];
+let t = (3, "Pling");
+let c = [x, ...xs];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (list
+        (number)
+        (number)
+        (number))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (array
+        (string)
+        (string))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (array)))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (tuple
+        (number)
+        (string))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (list
+        (value_path
+          (value_identifier))
+        (spread
+          (value_path
+            (value_identifier)))))))
+
+================================================================================
+Records
+================================================================================
+
+let r = {arabic: 1000, roman: "M"};
+let p = {s: shift_left(one, index), allergy};
+let u = {...r, roman: "X"};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (record
+        (record_field
+          (field_identifier)
+          (number))
+        (record_field
+          (field_identifier)
+          (string)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (record
+        (record_field
+          (field_identifier)
+          (call_expression
+            (value_path
+              (value_identifier))
+            (arguments
+              (value_path
+                (value_identifier))
+              (value_path
+                (value_identifier)))))
+        (record_field
+          (field_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (record
+        (spread
+          (value_path
+            (value_identifier)))
+        (record_field
+          (field_identifier)
+          (string))))))
+
+================================================================================
+Extensions
+================================================================================
+
+let re = [%re "/[^a-z]/g"];
+let bs = [%bs.re "/[a-zA-Z-]/"];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (extension
+        (attribute_id)
+        (string))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (extension
+        (attribute_id)
+        (string)))))

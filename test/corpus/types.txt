@@ -1,0 +1,149 @@
+================================================================================
+Variant types
+================================================================================
+
+type color =
+  | Black
+  | Brown
+  | White;
+type t = A | B(int, string);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    (type_binding
+      (type_identifier)
+      (variant_type
+        (variant_declaration
+          (constructor))
+        (variant_declaration
+          (constructor))
+        (variant_declaration
+          (constructor)))))
+  (type_declaration
+    (type_binding
+      (type_identifier)
+      (variant_type
+        (variant_declaration
+          (constructor))
+        (variant_declaration
+          (constructor)
+          (variant_parameters
+            (type_constructor_path
+              (type_identifier))
+            (type_constructor_path
+              (type_identifier))))))))
+
+================================================================================
+Record types
+================================================================================
+
+type score = {
+  s: int32,
+  mutable allergy: string,
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    (type_binding
+      (type_identifier)
+      (record_type
+        (record_type_field
+          (field_identifier)
+          (type_constructor_path
+            (type_identifier)))
+        (record_type_field
+          (field_identifier)
+          (type_constructor_path
+            (type_identifier)))))))
+
+================================================================================
+Type aliases and function types
+================================================================================
+
+type coins = list(int);
+type translator = (int, string);
+let f: int => (string, translator) => string = g;
+let c: Js.Array.t(translator) = [||];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    (type_binding
+      (type_identifier)
+      (applied_type
+        (type_constructor_path
+          (type_identifier))
+        (type_constructor_path
+          (type_identifier)))))
+  (type_declaration
+    (type_binding
+      (type_identifier)
+      (tuple_type
+        (type_constructor_path
+          (type_identifier))
+        (type_constructor_path
+          (type_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function_type
+        (type_constructor_path
+          (type_identifier))
+        (function_type
+          (tuple_type
+            (type_constructor_path
+              (type_identifier))
+            (type_constructor_path
+              (type_identifier)))
+          (type_constructor_path
+            (type_identifier))))
+      (value_path
+        (value_identifier))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (applied_type
+        (type_constructor_path
+          (module_path
+            (module_path
+              (module_identifier))
+            (module_identifier))
+          (type_identifier))
+        (type_constructor_path
+          (type_identifier)))
+      (array))))
+
+================================================================================
+Exceptions
+================================================================================
+
+exception Finished(int);
+exception InvalidDigit;
+let x = raise(Finished(1));
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (exception_declaration
+    (constructor)
+    (variant_parameters
+      (type_constructor_path
+        (type_identifier))))
+  (exception_declaration
+    (constructor))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (value_identifier))
+        (arguments
+          (constructor_expression
+            (constructor_path
+              (constructor))
+            (number)))))))

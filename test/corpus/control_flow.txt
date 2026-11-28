@@ -1,0 +1,382 @@
+================================================================================
+If and else
+================================================================================
+
+let intCompare = (n1: int, n2: int) =>
+  if (n1 == n2) {
+    0;
+  } else if (n1 > n2) {
+    1;
+  } else {
+    (-1);
+  };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier)))
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (if_expression
+          (parenthesized_expression
+            (binary_expression
+              (value_path
+                (value_identifier))
+              (operator)
+              (value_path
+                (value_identifier))))
+          (block
+            (number))
+          (if_expression
+            (parenthesized_expression
+              (binary_expression
+                (value_path
+                  (value_identifier))
+                (operator)
+                (value_path
+                  (value_identifier))))
+            (block
+              (number))
+            (block
+              (parenthesized_expression
+                (unary_expression
+                  (number))))))))))
+
+================================================================================
+Ternary
+================================================================================
+
+let defaultIfEmpty = (input: string, default: string) : string =>
+  String.length(input) == 0 ? default : input;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier)))
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (type_constructor_path
+          (type_identifier))
+        (ternary_expression
+          (binary_expression
+            (call_expression
+              (value_path
+                (module_path
+                  (module_identifier))
+                (value_identifier))
+              (arguments
+                (value_path
+                  (value_identifier))))
+            (operator)
+            (number))
+          (value_path
+            (value_identifier))
+          (value_path
+            (value_identifier)))))))
+
+================================================================================
+Switch with guards and or-patterns
+================================================================================
+
+let letterScores = (letter: char) => {
+  switch letter {
+    | 'A' | 'E' => 1
+    | n when n >= 'a' => 2
+    | _ => 0
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (block
+          (switch_expression
+            (value_path
+              (value_identifier))
+            (match_case
+              (or_pattern
+                (character)
+                (character))
+              (sequence
+                (number)))
+            (match_case
+              (value_pattern)
+              (binary_expression
+                (value_path
+                  (value_identifier))
+                (operator)
+                (character))
+              (sequence
+                (number)))
+            (match_case
+              (wildcard_pattern)
+              (sequence
+                (number)))))))))
+
+================================================================================
+Guard ending in an identifier
+================================================================================
+
+let f = x => switch (x) {
+  | _ when a == x => Some(x)
+  | _ => None
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (value_pattern)
+        (switch_expression
+          (parenthesized_expression
+            (value_path
+              (value_identifier)))
+          (match_case
+            (wildcard_pattern)
+            (binary_expression
+              (value_path
+                (value_identifier))
+              (operator)
+              (value_path
+                (value_identifier)))
+            (sequence
+              (constructor_expression
+                (constructor_path
+                  (constructor))
+                (value_path
+                  (value_identifier)))))
+          (match_case
+            (wildcard_pattern)
+            (sequence
+              (constructor_path
+                (constructor)))))))))
+
+================================================================================
+Fun expressions
+================================================================================
+
+let colorCode =
+  fun
+  | Black => 0
+  | Brown => 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (fun_expression
+        (match_case
+          (constructor_path
+            (constructor))
+          (number))
+        (match_case
+          (constructor_path
+            (constructor))
+          (number))))))
+
+================================================================================
+Switch arm with several statements
+================================================================================
+
+let rec fromDecimal = (toBase, n) => {
+  switch (n) {
+  | 0 => []
+  | n' =>
+    let digit = n' mod toBase;
+    List.cons(digit, fromDecimal(toBase, n' / toBase));
+  };
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern))
+          (parameter
+            (value_pattern)))
+        (block
+          (switch_expression
+            (parenthesized_expression
+              (value_path
+                (value_identifier)))
+            (match_case
+              (number)
+              (sequence
+                (list)))
+            (match_case
+              (value_pattern)
+              (sequence
+                (let_declaration
+                  (let_binding
+                    (value_pattern)
+                    (binary_expression
+                      (value_path
+                        (value_identifier))
+                      (operator)
+                      (value_path
+                        (value_identifier)))))
+                (call_expression
+                  (value_path
+                    (module_path
+                      (module_identifier))
+                    (value_identifier))
+                  (arguments
+                    (value_path
+                      (value_identifier))
+                    (call_expression
+                      (value_path
+                        (value_identifier))
+                      (arguments
+                        (value_path
+                          (value_identifier))
+                        (binary_expression
+                          (value_path
+                            (value_identifier))
+                          (operator)
+                          (value_path
+                            (value_identifier)))))))))))))))
+
+================================================================================
+Try
+================================================================================
+
+let isPangram = (s: string) =>
+  try (stringFold(s, 0, updateBits) == alphabetBits) {
+  | Finished(bitSet) => bitSet == alphabetBits
+  };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (try_expression
+          (parenthesized_expression
+            (binary_expression
+              (call_expression
+                (value_path
+                  (value_identifier))
+                (arguments
+                  (value_path
+                    (value_identifier))
+                  (number)
+                  (value_path
+                    (value_identifier))))
+              (operator)
+              (value_path
+                (value_identifier))))
+          (match_case
+            (constructor_pattern
+              (constructor_path
+                (constructor))
+              (value_pattern))
+            (sequence
+              (binary_expression
+                (value_path
+                  (value_identifier))
+                (operator)
+                (value_path
+                  (value_identifier))))))))))
+
+================================================================================
+Loops, references and assignment
+================================================================================
+
+let count = ref(0);
+for (dx in -1 to 1) {
+  count := count^ + 1;
+};
+while (count^ < 10) {
+  cache[i] = count^;
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (value_identifier))
+        (arguments
+          (number)))))
+  (for_expression
+    (value_pattern)
+    (unary_expression
+      (number))
+    (number)
+    (block
+      (assignment_expression
+        (value_path
+          (value_identifier))
+        (binary_expression
+          (dereference_expression
+            (value_path
+              (value_identifier)))
+          (operator)
+          (number)))))
+  (while_expression
+    (parenthesized_expression
+      (binary_expression
+        (dereference_expression
+          (value_path
+            (value_identifier)))
+        (operator)
+        (number)))
+    (block
+      (assignment_expression
+        (index_expression
+          (value_path
+            (value_identifier))
+          (value_path
+            (value_identifier)))
+        (dereference_expression
+          (value_path
+            (value_identifier)))))))

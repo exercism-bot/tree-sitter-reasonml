@@ -1,0 +1,467 @@
+================================================================================
+Arrow functions
+================================================================================
+
+let hello = () => "Hello, World!";
+let twoFer = (name) => name;
+let id = x => x;
+let ignore = _ => 0;
+let add = (a, b) => a + b;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters)
+        (string))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)))
+        (value_path
+          (value_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (value_pattern)
+        (value_path
+          (value_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (wildcard_pattern)
+        (number))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern))
+          (parameter
+            (value_pattern)))
+        (binary_expression
+          (value_path
+            (value_identifier))
+          (operator)
+          (value_path
+            (value_identifier)))))))
+
+================================================================================
+Typed parameters and return type
+================================================================================
+
+let accumulate = (fn: 'a => 'b, input: list('a)) : list('b) =>
+  List.fold_right((elem, acc) => [fn(elem), ...acc], input, []);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (function_type
+              (type_variable)
+              (type_variable)))
+          (parameter
+            (value_pattern)
+            (applied_type
+              (type_constructor_path
+                (type_identifier))
+              (type_variable))))
+        (applied_type
+          (type_constructor_path
+            (type_identifier))
+          (type_variable))
+        (call_expression
+          (value_path
+            (module_path
+              (module_identifier))
+            (value_identifier))
+          (arguments
+            (function
+              (parameters
+                (parameter
+                  (value_pattern))
+                (parameter
+                  (value_pattern)))
+              (list
+                (call_expression
+                  (value_path
+                    (value_identifier))
+                  (arguments
+                    (value_path
+                      (value_identifier))))
+                (spread
+                  (value_path
+                    (value_identifier)))))
+            (value_path
+              (value_identifier))
+            (list)))))))
+
+================================================================================
+Destructured parameters
+================================================================================
+
+let f = ((factor, sound)) => factor;
+let g = ({s, _}) => s;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (tuple_pattern
+              (value_pattern)
+              (value_pattern))))
+        (value_path
+          (value_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (record_pattern
+              (record_pattern_field
+                (field_identifier))
+              (wildcard_pattern))))
+        (value_path
+          (value_identifier))))))
+
+================================================================================
+Labeled arguments and parameters
+================================================================================
+
+let make = (~ones: string, ~fives="", digitNum: int) => ones;
+let x = Js.Math.pow_int(~base=fromBase, ~exp);
+let y = Js.String.sliceToEnd(~from=-10, phone);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (labeled_parameter
+              (label)
+              (type_constructor_path
+                (type_identifier))))
+          (parameter
+            (labeled_parameter
+              (label)
+              (string)))
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (value_path
+          (value_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (module_path
+            (module_path
+              (module_identifier))
+            (module_identifier))
+          (value_identifier))
+        (arguments
+          (labeled_argument
+            (label)
+            (value_path
+              (value_identifier)))
+          (labeled_argument
+            (label))))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (module_path
+            (module_path
+              (module_identifier))
+            (module_identifier))
+          (value_identifier))
+        (arguments
+          (labeled_argument
+            (label)
+            (unary_expression
+              (number)))
+          (value_path
+            (value_identifier)))))))
+
+================================================================================
+Function with parameters after the name
+================================================================================
+
+let hasMine(b: array(string), x: int): bool = {
+  b[0].[x] == '*'
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (parameters
+        (parameter
+          (value_pattern)
+          (applied_type
+            (type_constructor_path
+              (type_identifier))
+            (type_constructor_path
+              (type_identifier))))
+        (parameter
+          (value_pattern)
+          (type_constructor_path
+            (type_identifier))))
+      (type_constructor_path
+        (type_identifier))
+      (block
+        (binary_expression
+          (string_index_expression
+            (index_expression
+              (value_path
+                (value_identifier))
+              (number))
+            (value_path
+              (value_identifier)))
+          (operator)
+          (character))))))
+
+================================================================================
+Calls, pipes and placeholders
+================================================================================
+
+let raindrops = input =>
+  [(3, "Pling"), (5, "Plang")]
+  |> List.map(makeSound)
+  |> List.map(Belt.Option.getWithDefault(_, ""))
+  |> String.concat("");
+let n = acc->Js.Dict.get(curr)->Belt.Option.getWithDefault(0)->(+)(1);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (value_pattern)
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (list
+                (tuple
+                  (number)
+                  (string))
+                (tuple
+                  (number)
+                  (string)))
+              (operator)
+              (call_expression
+                (value_path
+                  (module_path
+                    (module_identifier))
+                  (value_identifier))
+                (arguments
+                  (value_path
+                    (value_identifier)))))
+            (operator)
+            (call_expression
+              (value_path
+                (module_path
+                  (module_identifier))
+                (value_identifier))
+              (arguments
+                (call_expression
+                  (value_path
+                    (module_path
+                      (module_path
+                        (module_identifier))
+                      (module_identifier))
+                    (value_identifier))
+                  (arguments
+                    (placeholder)
+                    (string))))))
+          (operator)
+          (call_expression
+            (value_path
+              (module_path
+                (module_identifier))
+              (value_identifier))
+            (arguments
+              (string)))))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (pipe_expression
+        (pipe_expression
+          (pipe_expression
+            (value_path
+              (value_identifier))
+            (call_expression
+              (value_path
+                (module_path
+                  (module_path
+                    (module_identifier))
+                  (module_identifier))
+                (value_identifier))
+              (arguments
+                (value_path
+                  (value_identifier)))))
+          (call_expression
+            (value_path
+              (module_path
+                (module_path
+                  (module_identifier))
+                (module_identifier))
+              (value_identifier))
+            (arguments
+              (number))))
+        (call_expression
+          (parenthesized_operator)
+          (arguments
+            (number)))))))
+
+================================================================================
+Operator definitions and sections
+================================================================================
+
+let (>>) = (f, g, x) => x |> f |> g;
+let rec (**) = (a: int) => a;
+let sum = List.fold_left((+), 0);
+let notted = x |> (!);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (parenthesized_operator)
+      (function
+        (parameters
+          (parameter
+            (value_pattern))
+          (parameter
+            (value_pattern))
+          (parameter
+            (value_pattern)))
+        (binary_expression
+          (binary_expression
+            (value_path
+              (value_identifier))
+            (operator)
+            (value_path
+              (value_identifier)))
+          (operator)
+          (value_path
+            (value_identifier))))))
+  (let_declaration
+    (let_binding
+      (parenthesized_operator)
+      (function
+        (parameters
+          (parameter
+            (value_pattern)
+            (type_constructor_path
+              (type_identifier))))
+        (value_path
+          (value_identifier)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (call_expression
+        (value_path
+          (module_path
+            (module_identifier))
+          (value_identifier))
+        (arguments
+          (parenthesized_operator)
+          (number)))))
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (binary_expression
+        (value_path
+          (value_identifier))
+        (operator)
+        (parenthesized_operator)))))
+
+================================================================================
+Recursive functions
+================================================================================
+
+let rec pow = (b, e) =>
+  switch (b, e) {
+  | (b, 1) => b
+  | (b, e) => b * pow(b, e - 1)
+  };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_declaration
+    (let_binding
+      (value_pattern)
+      (function
+        (parameters
+          (parameter
+            (value_pattern))
+          (parameter
+            (value_pattern)))
+        (switch_expression
+          (tuple
+            (value_path
+              (value_identifier))
+            (value_path
+              (value_identifier)))
+          (match_case
+            (tuple_pattern
+              (value_pattern)
+              (number))
+            (sequence
+              (value_path
+                (value_identifier))))
+          (match_case
+            (tuple_pattern
+              (value_pattern)
+              (value_pattern))
+            (sequence
+              (binary_expression
+                (value_path
+                  (value_identifier))
+                (operator)
+                (call_expression
+                  (value_path
+                    (value_identifier))
+                  (arguments
+                    (value_path
+                      (value_identifier))
+                    (binary_expression
+                      (value_path
+                        (value_identifier))
+                      (operator)
+                      (number))))))))))))
